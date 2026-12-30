@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kasir Sederhana - Trinova Digitama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Kasir Sederhana</h1>
+    <p>PT Trinova Digitama</p>
+  </header>
+  <main>
+    <section>
+      <h2>Tambah Barang</h2>
+      <form id="form-barang">
+        <input id="nama" placeholder="Nama barang" required>
+        <input id="harga" type="number" min="1" placeholder="Harga (Rp)" required>
+        <input id="stok" type="number" min="0" placeholder="Stok" required>
+        <button>Simpan</button>
+      </form>
+    </section>
+    <section>
+      <h2>Daftar Barang</h2>
+      <table>
+        <thead><tr><th>Nama</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead>
+        <tbody id="daftar"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Total Penjualan</h2>
+      <p id="total">Rp0</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
