@@ -37,6 +37,13 @@ Projek/
 | **PT Trinova Digitama** | `trinova-company-web/` | [https://trinovadigitama.my.id](https://trinovadigitama.my.id) | Next.js Static Export (`frontend/`) + Laravel 13 API (`backend/`) |
 | **Trinova Fintech** | `trinova-fintech/` | [https://fintech.trinovadigitama.my.id](https://fintech.trinovadigitama.my.id) | WordPress + WooCommerce + Kadence Theme (`wp-content/`) |
 
+## Cadangan Otomatis di Vercel (Failover jika DomaiNesia Mati)
+Repository ini terhubung otomatis ke proyek Vercel **`projek`** (`https://projek-indol-eta.vercel.app`):
+- **Frontend (`vercel.json`)**: langsung menayangkan `trinova-company-web/frontend/` beserta routing `/dashboard`.
+- **Backend API & Penyimpanan Data (`api/handler.mjs`)**: Vercel Function (Node.js) yang kompatibel penuh dengan endpoint `/api/health`, `/api/setup`, `/api/login`, `/api/logout`, `/api/user`, `/api/workspace`, `/api/contact`, dan `/api/contact-messages`, tersimpan persisten di **Vercel Blob Private Store (`trinova-data`, region `sin1`)**.
+- **Aktivasi Admin Cadangan di Vercel**: tambahkan variabel `TRINOVA_SETUP_KEY` di **Vercel Dashboard → Project `projek` → Settings → Environment Variables**, lalu redeploy sebelum membuka `/dashboard` pertama kali di Vercel.
+- **Catatan `trinova-fintech` (WordPress)**: WordPress + WooCommerce membutuhkan PHP & MySQL sehingga tidak berjalan di Vercel; siapkan backup database MySQL & hosting PHP/VPS terpisah bila diperlukan.
+
 > **Catatan Keamanan:** File sensitif server produksi (`.env`, `database.sqlite`, `wp-config.php`, `wc-logs/`, `error_log`) serta dependensi/tema upstream standar (`vendor/`, `node_modules/`, tema/plugin WordPress.org) sengaja tidak dimasukkan agar repository publik tetap aman dan ringan.
 
 ---
