@@ -1,0 +1,31 @@
+# Environment & Secrets (NEVER commit real credentials!)
+.env
+**/.env
+!**/.env.example
+wp-config.php
+**/wp-config.php
+
+# Dependencies & Build Caches
+vendor/
+**/vendor/
+node_modules/
+**/node_modules/
+.phpunit.result.cache
+**/.phpunit.result.cache
+
+# Databases, Logs & Backups
+*.sqlite
+*.sqlite3
+*.sql
+*.sql.gz
+*.log
+**/*.log
+wc-logs/
+**/wc-logs/
+storage/logs/*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
