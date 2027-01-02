@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 
 const ORDERS_KEY = 'trinova-fintech/orders.json';
+const STATIC_PREFIX = 'static:fintech:';
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -231,6 +232,7 @@ function withSecurityHeaders(response) {
 }
 
 const ROUTE_REWRITES = new Map([
+  ['/', '/index.html'],
   ['/shop', '/shop.html'],
   ['/shop/', '/shop.html'],
   ['/cart', '/cart.html'],
@@ -241,8 +243,63 @@ const ROUTE_REWRITES = new Map([
   ['/my-account/', '/my-account.html'],
 ]);
 
+function resolveStaticPath(pathname) {
+  const mapped = ROUTE_REWRITES.get(pathname);
+  if (mapped) return mapped;
+  if (pathname === '/product' || pathname.startsWith('/product/')) return '/product.html';
+  if (pathname.endsWith('/')) return pathname + 'index.html';
+  return pathname;
+}
+
+async function serveStaticFromKv(request, env, ctx, assetPath) {
+  const method = request.method.toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    return new Response('Method Not Allowed', { status: 405, headers: SECURITY_HEADERS });
+  }
+
+  const cache = caches.default;
+  const cacheKey = new Request(new URL(assetPath, request.url).toString(), { method: 'GET' });
+  const cached = await cache.match(cacheKey);
+  if (cached) {
+    return method === 'HEAD' ? new Response(null, { status: cached.status, headers: cached.headers }) : cached;
+  }
+
+  let found = await env.TRINOVA_KV.getWithMetadata(STATIC_PREFIX + assetPath, 'arrayBuffer');
+  let status = 200;
+  if (!found.value) {
+    found = await env.TRINOVA_KV.getWithMetadata(STATIC_PREFIX + '/404.html', 'arrayBuffer');
+    status = 404;
+  }
+  if (!found.value) {
+    return new Response('Not Found', { status: 404, headers: SECURITY_HEADERS });
+  }
+
+  const contentType = (found.metadata && found.metadata.contentType) || 'application/octet-stream';
+  const isImmutable = assetPath.startsWith('/assets/fonts/') || assetPath.startsWith('/assets/images/');
+  const cacheControl =
+    status === 404
+      ? 'no-cache'
+      : isImmutable
+        ? 'public, max-age=31536000, immutable'
+        : 'public, max-age=300, s-maxage=3600';
+
+  const res = new Response(found.value, {
+    status,
+    headers: {
+      'Content-Type': contentType,
+      'Cache-Control': cacheControl,
+      ...SECURITY_HEADERS,
+    },
+  });
+
+  if (status === 200) {
+    ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  }
+  return method === 'HEAD' ? new Response(null, { status: res.status, headers: res.headers }) : res;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
@@ -251,18 +308,14 @@ export default {
       return handleApi(request, env, route);
     }
 
-    let targetPath = ROUTE_REWRITES.get(pathname);
-    if (!targetPath && (pathname === '/product' || pathname.startsWith('/product/'))) {
-      targetPath = '/product.html';
+    const assetPath = resolveStaticPath(pathname);
+
+    if (env.ASSETS) {
+      const target = new URL(assetPath, url.origin);
+      const assetRes = await env.ASSETS.fetch(new Request(target, request));
+      return withSecurityHeaders(assetRes);
     }
 
-    if (targetPath) {
-      const rewritten = new URL(targetPath, url.origin);
-      const res = await env.ASSETS.fetch(new Request(rewritten, request));
-      return withSecurityHeaders(res);
-    }
-
-    const assetRes = await env.ASSETS.fetch(request);
-    return withSecurityHeaders(assetRes);
+    return serveStaticFromKv(request, env, ctx, assetPath);
   },
 };

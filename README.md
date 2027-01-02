@@ -37,12 +37,25 @@ Projek/
 | **PT Trinova Digitama** | `trinova-company-web/` | [https://trinovadigitama.my.id](https://trinovadigitama.my.id) | Next.js Static Export (`frontend/`) + Laravel 13 API (`backend/`) |
 | **Trinova Fintech** | `trinova-fintech/` | [https://fintech.trinovadigitama.my.id](https://fintech.trinovadigitama.my.id) | WordPress + WooCommerce + Kadence Theme (`wp-content/`) |
 
-## Cadangan Otomatis di Vercel (Failover jika DomaiNesia Mati)
-Repository ini terhubung otomatis ke proyek Vercel **`projek`** (`https://projek-indol-eta.vercel.app`):
-- **Frontend (`vercel.json`)**: langsung menayangkan `trinova-company-web/frontend/` beserta routing `/dashboard`.
-- **Backend API & Penyimpanan Data (`api/handler.mjs`)**: Vercel Function (Node.js) yang kompatibel penuh dengan endpoint `/api/health`, `/api/setup`, `/api/login`, `/api/logout`, `/api/user`, `/api/workspace`, `/api/contact`, dan `/api/contact-messages`, tersimpan persisten di **Vercel Blob Private Store (`trinova-data`, region `sin1`)**.
-- **Aktivasi Admin Cadangan di Vercel**: tambahkan variabel `TRINOVA_SETUP_KEY` di **Vercel Dashboard → Project `projek` → Settings → Environment Variables**, lalu redeploy sebelum membuka `/dashboard` pertama kali di Vercel.
-- **Catatan `trinova-fintech` (WordPress)**: WordPress + WooCommerce membutuhkan PHP & MySQL sehingga tidak berjalan di Vercel; siapkan backup database MySQL & hosting PHP/VPS terpisah bila diperlukan.
+## Cadangan Ganda Otomatis: Vercel & Cloudflare Workers (Failover jika DomaiNesia Mati)
+
+Kedua situs utama kini memiliki **cadangan aktif di dua cloud gratis sekaligus (Vercel + Cloudflare Workers)** sehingga tetap hidup penuh meskipun domain/hosting DomaiNesia berakhir:
+
+| Layanan | Produksi (DomaiNesia) | Cadangan Vercel | Cadangan Cloudflare Workers |
+|---------|-----------------------|-----------------|-----------------------------|
+| **PT Trinova Digitama** | `https://trinovadigitama.my.id` | [https://projek-indol-eta.vercel.app](https://projek-indol-eta.vercel.app) | [https://trinova-digitama.bahdi-isyahdhuri25.workers.dev](https://trinova-digitama.bahdi-isyahdhuri25.workers.dev) |
+| **Trinova Fintech** | `https://fintech.trinovadigitama.my.id` | [https://trinova-fintech.vercel.app](https://trinova-fintech.vercel.app) | [https://trinova-fintech.bahdi-isyahdhuri25.workers.dev](https://trinova-fintech.bahdi-isyahdhuri25.workers.dev) |
+
+### Rincian Arsitektur Failover
+- **PT Trinova Digitama**:
+  - **Vercel (`projek`)**: `vercel.json` menayangkan `trinova-company-web/frontend/` + API `api/handler.mjs` (Vercel Blob Private Store `trinova-data`, region `sin1`).
+  - **Cloudflare Workers (`trinova-digitama`)**: `cloudflare/company-worker.mjs` menayangkan aset statis + API kompatibel penuh dengan penyimpanan **Cloudflare Workers KV (`trinova-data`)** & edge cache.
+  - **Tautan Pintar ke Fintech**: Saat dibuka di domain `*.vercel.app` atau `*.workers.dev`, kartu **Trinova Fintech** otomatis mengarah ke situs Fintech di platform cadangan yang sama.
+  - **Aktivasi Admin `/dashboard`**: Tambahkan secret `TRINOVA_SETUP_KEY` di Vercel Project `projek` dan/atau Cloudflare Worker `trinova-digitama` sebelum inisialisasi admin pertama kali.
+- **Trinova Fintech (`trinova-fintech/web/`)**:
+  - Versi mandiri (*standalone*) berbasis HTML/CSS/JS + aset asli (`Lora`, `Plus Jakarta Sans`, logo & sampul paket) tanpa ketergantungan PHP/MySQL, lengkap dengan katalog `/shop`, detail `/product/*`, `/cart`, `/checkout`, dan `/my-account`.
+  - **Vercel (`trinova-fintech`)**: terhubung otomatis ke repo ini (`rootDirectory: trinova-fintech/web`), API `/api/plans` & `/api/orders` tersimpan di **Vercel Blob Private Store (`trinova-fintech-data`, region `sin1`)**.
+  - **Cloudflare Workers (`trinova-fintech`)**: `cloudflare/fintech-worker.mjs` menayangkan seluruh halaman, aset, dan API `/api/plans` & `/api/orders` tersimpan di **Cloudflare Workers KV (`trinova-data`)**.
 
 > **Catatan Keamanan:** File sensitif server produksi (`.env`, `database.sqlite`, `wp-config.php`, `wc-logs/`, `error_log`) serta dependensi/tema upstream standar (`vendor/`, `node_modules/`, tema/plugin WordPress.org) sengaja tidak dimasukkan agar repository publik tetap aman dan ringan.
 

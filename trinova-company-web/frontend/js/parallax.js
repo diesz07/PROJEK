@@ -2,6 +2,42 @@
   'use strict';
 
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  // Smart host-aware failover link for Trinova Fintech (keeps DomaiNesia URL untouched on production domain)
+  (function initFintechFailoverLinks() {
+    var host = (window.location && window.location.hostname) || '';
+    var targetUrl = null;
+    var targetLabel = null;
+    if (host.indexOf('.vercel.app') !== -1) {
+      targetUrl = 'https://trinova-fintech.vercel.app/';
+      targetLabel = 'trinova-fintech.vercel.app';
+    } else if (host.indexOf('.workers.dev') !== -1) {
+      targetUrl = 'https://trinova-fintech.bahdi-isyahdhuri25.workers.dev/';
+      targetLabel = 'trinova-fintech.bahdi-isyahdhuri25.workers.dev';
+    }
+    if (!targetUrl) return;
+
+    function rewriteLinks() {
+      var links = document.querySelectorAll('a[href*="fintech.trinovadigitama.my.id"]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        a.setAttribute('href', targetUrl);
+        var sm = a.querySelector('small');
+        if (sm && sm.textContent && sm.textContent.indexOf('fintech.trinovadigitama.my.id') !== -1) {
+          sm.textContent = targetLabel;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', rewriteLinks, { once: true });
+    } else {
+      rewriteLinks();
+    }
+    window.setTimeout(rewriteLinks, 350);
+    window.setTimeout(rewriteLinks, 1200);
+  })();
+
   if (window.location && window.location.search && window.location.search.indexOf('loginBackdrop=') !== -1) return;
 
   var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;

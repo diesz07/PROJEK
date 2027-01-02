@@ -4,6 +4,7 @@ const USERS_KEY = 'trinova/users.json';
 const TOKENS_KEY = 'trinova/tokens.json';
 const MESSAGES_KEY = 'trinova/contact-messages.json';
 const WORKSPACE_PREFIX = 'trinova/workspaces/';
+const STATIC_PREFIX = 'static:company:';
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -283,9 +284,12 @@ async function handleApi(request, env, route) {
   }
 }
 
-function withSecurityHeaders(response) {
+function withSecurityHeaders(response, extra = {}) {
   const headers = new Headers(response.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(k, v);
+  }
+  for (const [k, v] of Object.entries(extra)) {
     headers.set(k, v);
   }
   return new Response(response.body, {
@@ -295,8 +299,66 @@ function withSecurityHeaders(response) {
   });
 }
 
+function resolveStaticPath(pathname) {
+  if (pathname === '/' || pathname === '') return '/index.html';
+  if (pathname === '/dashboard' || pathname === '/dashboard/') return '/dashboard.html';
+  if (pathname.endsWith('/')) return pathname + 'index.html';
+  return pathname;
+}
+
+async function serveStaticFromKv(request, env, ctx, assetPath) {
+  const method = request.method.toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    return new Response('Method Not Allowed', { status: 405, headers: SECURITY_HEADERS });
+  }
+
+  const cache = caches.default;
+  const cacheKey = new Request(new URL(assetPath, request.url).toString(), { method: 'GET' });
+  const cached = await cache.match(cacheKey);
+  if (cached) {
+    return method === 'HEAD' ? new Response(null, { status: cached.status, headers: cached.headers }) : cached;
+  }
+
+  let found = await env.TRINOVA_KV.getWithMetadata(STATIC_PREFIX + assetPath, 'arrayBuffer');
+  let status = 200;
+
+  if (!found.value && !assetPath.includes('.')) {
+    found = await env.TRINOVA_KV.getWithMetadata(STATIC_PREFIX + assetPath + '.html', 'arrayBuffer');
+  }
+  if (!found.value) {
+    found = await env.TRINOVA_KV.getWithMetadata(STATIC_PREFIX + '/404.html', 'arrayBuffer');
+    status = 404;
+  }
+  if (!found.value) {
+    return new Response('Not Found', { status: 404, headers: SECURITY_HEADERS });
+  }
+
+  const contentType = (found.metadata && found.metadata.contentType) || 'application/octet-stream';
+  const isImmutable = assetPath.startsWith('/_next/static/');
+  const cacheControl =
+    status === 404
+      ? 'no-cache'
+      : isImmutable
+        ? 'public, max-age=31536000, immutable'
+        : 'public, max-age=300, s-maxage=3600';
+
+  const res = new Response(found.value, {
+    status,
+    headers: {
+      'Content-Type': contentType,
+      'Cache-Control': cacheControl,
+      ...SECURITY_HEADERS,
+    },
+  });
+
+  if (status === 200) {
+    ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  }
+  return method === 'HEAD' ? new Response(null, { status: res.status, headers: res.headers }) : res;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
@@ -305,13 +367,14 @@ export default {
       return handleApi(request, env, route);
     }
 
-    if (pathname === '/dashboard' || pathname === '/dashboard/') {
-      const rewritten = new URL('/dashboard.html', url.origin);
-      const res = await env.ASSETS.fetch(new Request(rewritten, request));
-      return withSecurityHeaders(res);
+    const assetPath = resolveStaticPath(pathname);
+
+    if (env.ASSETS) {
+      const target = new URL(assetPath, url.origin);
+      const assetRes = await env.ASSETS.fetch(new Request(target, request));
+      return withSecurityHeaders(assetRes);
     }
 
-    const assetRes = await env.ASSETS.fetch(request);
-    return withSecurityHeaders(assetRes);
+    return serveStaticFromKv(request, env, ctx, assetPath);
   },
 };
