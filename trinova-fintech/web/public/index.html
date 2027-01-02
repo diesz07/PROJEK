@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trinova Fintech — Solusi digital fintech untuk UMKM</title>
+  <meta name="description" content="Kasir, stok, dan pembukuan digital dalam satu tempat untuk UMKM Indonesia. Gratis bulan pertama untuk akun baru.">
+  <link rel="icon" type="image/png" href="/assets/images/icon-trinova-fintech.png">
+  <link rel="apple-touch-icon" href="/assets/images/icon-trinova-fintech.png">
+  <link rel="preload" href="/assets/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fintech.css">
+</head>
+<body class="home">
+  <header class="tf-header-bar" role="banner">
+  <div class="tf-header-inner">
+    <a class="tf-brand" href="/" rel="home" aria-label="Trinova Fintech Beranda">
+      <img src="/assets/images/logo-trinova-transparent.png" width="210" height="64" alt="Trinova Fintech" decoding="async" fetchpriority="high">
+    </a>
+    <nav aria-label="Navigasi Utama">
+      <ul class="tf-nav">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#paket">Paket</a></li>
+        <li><a href="#cara-kerja">Cara Kerja</a></li>
+        <li><a href="#solusi">Solusi</a></li>
+        <li><a href="#edukasi">Edukasi</a></li>
+        <li><a href="/cart/">Keranjang <span class="tf-cart-badge" data-tf-cart-count hidden></span></a></li>
+        <li><a class="tf-nav-cta" href="/my-account/">Masuk</a></li>
+      </ul>
+    </nav>
+    <button id="tf-mobile-toggle" class="tf-mobile-toggle" type="button" aria-label="Buka menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+  </div>
+  <nav id="tf-mobile-nav" class="tf-mobile-nav" aria-label="Navigasi Mobile">
+    <a href="#beranda">Beranda</a>
+    <a href="#paket">Paket</a>
+    <a href="#cara-kerja">Cara Kerja</a>
+    <a href="#solusi">Solusi</a>
+    <a href="#edukasi">Edukasi</a>
+    <a href="/shop/">Perbandingan Paket</a>
+    <a href="/cart/">Keranjang <span class="tf-cart-badge" data-tf-cart-count hidden></span></a>
+    <a href="/my-account/">Akun Saya</a>
+  </nav>
+</header>
+  <main class="tf-main-wrap">
+    
+<div class="tf-page" id="beranda">
+  <!-- 1. HERO -->
+  <section class="tf-hero">
+    <div class="tf-hero-copy">
+      <span class="tf-hero-eyebrow">Kasir &middot; Stok &middot; Pembukuan</span>
+      <h1>Kasir, stok, dan buku kas <em>dalam satu tempat.</em></h1>
+      <p class="tf-hero-desc">Catat transaksi, pantau stok barang, dan lihat laba rugi harian tanpa rekap manual.</p>
+      <div class="tf-hero-actions">
+        <a class="tf-btn tf-btn--brass" href="#paket">Lihat Paket</a>
+        <a class="tf-btn tf-btn--outline" href="#cara-kerja">Cara Kerja</a>
+      </div>
+      <div class="tf-hero-meta">
+        <span><strong>Gratis 1 bulan</strong> akun baru</span>
+        <span><strong>Tanpa ongkir</strong></span>
+        <span><strong>HP, iPad &amp; Laptop</strong></span>
+      </div>
+    </div>
+
+    <div class="tf-ledger" aria-label="Contoh tampilan buku kas Trinova Fintech">
+      <div class="tf-ledger-bar">
+        <strong>Buku Kas Harian</strong>
+        <span class="tf-ledger-live"><i aria-hidden="true"></i>Contoh Toko &middot; 19 Des</span>
+      </div>
+      <div class="tf-ledger-kpis">
+        <div class="tf-ledger-kpi">
+          <span class="tf-ledger-kpi-label">Omzet</span>
+          <span class="tf-ledger-kpi-val tf-ledger-kpi-val--moss">Rp2.480.000</span>
+        </div>
+        <div class="tf-ledger-kpi">
+          <span class="tf-ledger-kpi-label">Nota</span>
+          <span class="tf-ledger-kpi-val">64 Trx</span>
+        </div>
+        <div class="tf-ledger-kpi">
+          <span class="tf-ledger-kpi-label">Stok Tipis</span>
+          <span class="tf-ledger-kpi-val">2 Item</span>
+        </div>
+      </div>
+      <div class="tf-ledger-head">
+        <span>Jam</span>
+        <span>Transaksi</span>
+        <span>Bayar</span>
+        <span style="text-align:right;">Nominal</span>
+      </div>
+      <div class="tf-ledger-row">
+        <span class="tf-ledger-time">14:22</span>
+        <span class="tf-ledger-item">Kopi Susu Aren (2)</span>
+        <span class="tf-ledger-method">QRIS</span>
+        <span class="tf-ledger-amt">+Rp36.000</span>
+      </div>
+      <div class="tf-ledger-row">
+        <span class="tf-ledger-time">14:15</span>
+        <span class="tf-ledger-item">Roti Srikaya &amp; Es Teh</span>
+        <span class="tf-ledger-method">Tunai</span>
+        <span class="tf-ledger-amt">+Rp34.000</span>
+      </div>
+      <div class="tf-ledger-row">
+        <span class="tf-ledger-time">13:58</span>
+        <span class="tf-ledger-item">House Blend 250g</span>
+        <span class="tf-ledger-method">Transfer</span>
+        <span class="tf-ledger-amt">+Rp85.000</span>
+      </div>
+      <div class="tf-ledger-row">
+        <span class="tf-ledger-time">13:40</span>
+        <span class="tf-ledger-item">Restok Susu 12L</span>
+        <span class="tf-ledger-method">Kas Keluar</span>
+        <span class="tf-ledger-amt tf-ledger-amt--out">-Rp216.000</span>
+      </div>
+      <div class="tf-ledger-foot">
+        <span>Stok &amp; kas otomatis</span>
+        <strong>Laba +Rp1.145.000</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THREE PILLARS -->
+  <section class="tf-pillars" aria-label="Keunggulan Trinova Fintech">
+    <div class="tf-pillar">
+      <span class="tf-pillar-num">01 / Perangkat</span>
+      <h3>HP, iPad &amp; Laptop</h3>
+      <p>Langsung jalan di browser tanpa instalasi rumit.</p>
+    </div>
+    <div class="tf-pillar">
+      <span class="tf-pillar-num">02 / Pembayaran</span>
+      <h3>Pembayaran Lokal</h3>
+      <p>Tunai, Transfer Bank, QRIS, VA, dan e-wallet.</p>
+    </div>
+    <div class="tf-pillar">
+      <span class="tf-pillar-num">03 / Pembukuan</span>
+      <h3>Otomatis Tercatat</h3>
+      <p>Nota kasir langsung memotong stok dan mencatat arus kas.</p>
+    </div>
+  </section>
+
+  <!-- 3. PAKET LANGGANAN -->
+  <section class="tf-sec" id="paket">
+    <div class="tf-sec-head">
+      <div>
+        <span class="tf-kicker">Paket Langganan</span>
+        <h2 class="tf-sec-title">Pilih paket sesuai skala usaha.</h2>
+      </div>
+      <p class="tf-sec-note">Layanan digital tanpa ongkir. Bisa pindah paket kapan saja.</p>
+    </div>
+
+    <input class="tf-bill-input" type="radio" name="tf-billing" id="tf-bill-monthly" checked>
+    <input class="tf-bill-input" type="radio" name="tf-billing" id="tf-bill-yearly">
+
+    <div class="tf-pricing-bar">
+      <div class="tf-tabs" role="tablist" aria-label="Pilih periode tagihan">
+        <label class="tf-tab-label" for="tf-bill-monthly">Bulanan</label>
+        <label class="tf-tab-label" for="tf-bill-yearly">Tahunan <span class="tf-tab-save">Hemat 2 Bln</span></label>
+      </div>
+      <span class="tf-pricing-note">Harga dalam Rupiah (IDR)</span>
+    </div>
+
+    <div class="tf-plans-grid">
+      <article class="tf-plan">
+        <span class="tf-plan-tag">Gratis Bulan 1</span>
+        <h3>Trinova Starter</h3>
+        <p class="tf-plan-desc">Untuk usaha rintisan yang mulai merapikan kasir.</p>
+        <div class="tf-plan-price">
+          <div class="tf-price-monthly">
+            <span class="tf-price-val">Rp0 <small>bln ke-1</small></span>
+            <span class="tf-price-per">lalu Rp49.000 / bulan</span>
+          </div>
+          <div class="tf-price-yearly">
+            <span class="tf-price-strike">Rp588.000</span>
+            <span class="tf-price-val">Rp490.000</span>
+            <span class="tf-price-per">/ tahun</span>
+          </div>
+        </div>
+        <ul class="tf-plan-list">
+          <li><span class="tf-check">&#10003;</span>Gratis bulan pertama (1x uji coba)</li>
+          <li><span class="tf-check">&#10003;</span>1 outlet &amp; 1 kasir (100 trx/bln)</li>
+          <li><span class="tf-check">&#10003;</span>Hingga 50 produk &amp; stok dasar</li>
+          <li><span class="tf-check">&#10003;</span>Struk digital WhatsApp</li>
+        </ul>
+        <a class="tf-btn tf-btn--outline tf-btn--full" href="/product/trinova-starter-gratis/">Coba Gratis</a>
+      </article>
+
+      <article class="tf-plan tf-plan--featured">
+        <span class="tf-plan-tag">Paling Populer</span>
+        <h3>Trinova Business</h3>
+        <p class="tf-plan-desc">Kasir, stok, pembukuan, dan laporan lengkap.</p>
+        <div class="tf-plan-price">
+          <div class="tf-price-monthly">
+            <span class="tf-price-val">Rp149.000</span>
+            <span class="tf-price-per">/ bulan</span>
+          </div>
+          <div class="tf-price-yearly">
+            <span class="tf-price-strike">Rp1.788.000</span>
+            <span class="tf-price-val">Rp1.490.000</span>
+            <span class="tf-price-per">/ tahun</span>
+          </div>
+        </div>
+        <ul class="tf-plan-list">
+          <li><span class="tf-check">&#10003;</span>Hingga 3 outlet &amp; 5 kasir</li>
+          <li><span class="tf-check">&#10003;</span>Transaksi unlimited &amp; alert stok</li>
+          <li><span class="tf-check">&#10003;</span>Pembukuan arus kas &amp; laba rugi</li>
+          <li><span class="tf-check">&#10003;</span>Laporan terlaris &amp; ekspor PDF/Excel</li>
+        </ul>
+        <a class="tf-btn tf-btn--ink tf-btn--full" href="/product/trinova-business-menengah/">Pilih Business</a>
+      </article>
+
+      <article class="tf-plan">
+        <span class="tf-plan-tag">Multi-Cabang</span>
+        <h3>Trinova Pro</h3>
+        <p class="tf-plan-desc">Kontrol multi-cabang dan laporan konsolidasi.</p>
+        <div class="tf-plan-price">
+          <div class="tf-price-monthly">
+            <span class="tf-price-val">Rp349.000</span>
+            <span class="tf-price-per">/ bulan</span>
+          </div>
+          <div class="tf-price-yearly">
+            <span class="tf-price-strike">Rp4.188.000</span>
+            <span class="tf-price-val">Rp3.490.000</span>
+            <span class="tf-price-per">/ tahun</span>
+          </div>
+        </div>
+        <ul class="tf-plan-list">
+          <li><span class="tf-check">&#10003;</span>Outlet &amp; kasir tanpa batas</li>
+          <li><span class="tf-check">&#10003;</span>Laporan konsolidasi &amp; piutang/utang</li>
+          <li><span class="tf-check">&#10003;</span>Hak akses staf per cabang</li>
+          <li><span class="tf-check">&#10003;</span>Gratis setup &amp; training tim</li>
+        </ul>
+        <a class="tf-btn tf-btn--outline tf-btn--full" href="/product/trinova-pro-tinggi/">Pilih Pro</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. 3 SOLUSI UTAMA -->
+  <section class="tf-sec" id="solusi">
+    <div class="tf-sec-head">
+      <div>
+        <span class="tf-kicker">Tiga Modul Utama</span>
+        <h2 class="tf-sec-title">Satu sistem untuk alur kerja toko.</h2>
+      </div>
+    </div>
+    <div class="tf-services-grid">
+      <article class="tf-service tf-service--ink">
+        <div class="tf-service-num">01</div>
+        <div>
+          <h3>Aplikasi Kasir &amp; Stok</h3>
+          <p>Catat penjualan cepat dan potong stok barang secara langsung.</p>
+        </div>
+      </article>
+      <article class="tf-service">
+        <div class="tf-service-num">02</div>
+        <div>
+          <h3>Pembukuan Otomatis</h3>
+          <p>Transaksi kasir langsung tersusun menjadi arus kas dan laba rugi.</p>
+        </div>
+      </article>
+      <article class="tf-service">
+        <div class="tf-service-num">03</div>
+        <div>
+          <h3>Dashboard Laporan</h3>
+          <p>Pantau omzet harian dan produk terlaris dalam satu layar.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. CARA KERJA -->
+  <section class="tf-sec" id="cara-kerja">
+    <div class="tf-guide">
+      <div class="tf-guide-left">
+        <span class="tf-kicker">Cara Kerja</span>
+        <h2>Empat langkah mulai.</h2>
+        <p>Sederhana untuk pemula, tanpa perlu latar belakang akuntansi.</p>
+      </div>
+      <div class="tf-steps">
+        <div class="tf-step">
+          <span class="tf-step-num">01</span>
+          <div>
+            <h3>Pilih Paket</h3>
+            <p>Mulai Starter gratis bulan pertama, Business, atau Pro.</p>
+          </div>
+        </div>
+        <div class="tf-step">
+          <span class="tf-step-num">02</span>
+          <div>
+            <h3>Bayar &amp; Aktifkan</h3>
+            <p>Transfer Bank atau Midtrans, akun langsung aktif.</p>
+          </div>
+        </div>
+        <div class="tf-step">
+          <span class="tf-step-num">03</span>
+          <div>
+            <h3>Input Produk</h3>
+            <p>Isi nama barang, harga jual, dan stok awal Anda.</p>
+          </div>
+        </div>
+        <div class="tf-step">
+          <span class="tf-step-num">04</span>
+          <div>
+            <h3>Pantau Laporan</h3>
+            <p>Cek omzet, sisa stok, dan laba rugi setiap tutup shift.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TENTANG & LAPORAN RINGKAS -->
+  <section class="tf-sec" id="tentang">
+    <div class="tf-story">
+      <div class="tf-report" aria-label="Contoh laporan laba rugi dan stok Trinova Fintech">
+        <div class="tf-report-head">
+          <strong>Laporan Ringkas</strong>
+          <span>Rekap Mingguan</span>
+        </div>
+
+        <div class="tf-report-chart">
+          <div class="tf-report-chart-top">
+            <span class="tf-report-sub">Omzet 6 Hari</span>
+            <span class="tf-report-peak">Sabtu Rp3,24 jt</span>
+          </div>
+          <div class="tf-bars" aria-hidden="true">
+            <div class="tf-bar-col"><div class="tf-bar-track"><span class="tf-bar-fill" style="height:56%;"></span></div><span class="tf-bar-day">Sen</span></div>
+            <div class="tf-bar-col"><div class="tf-bar-track"><span class="tf-bar-fill" style="height:64%;"></span></div><span class="tf-bar-day">Sel</span></div>
+            <div class="tf-bar-col"><div class="tf-bar-track"><span class="tf-bar-fill" style="height:52%;"></span></div><span class="tf-bar-day">Rab</span></div>
+            <div class="tf-bar-col"><div class="tf-bar-track"><span class="tf-bar-fill" style="height:74%;"></span></div><span class="tf-bar-day">Kam</span></div>
+            <div class="tf-bar-col"><div class="tf-bar-track"><span class="tf-bar-fill" style="height:84%;"></span></div><span class="tf-bar-day">Jum</span></div>
+            <div class="tf-bar-col"><div class="tf-bar-track"><span class="tf-bar-fill tf-bar-fill--peak" style="height:100%;"></span></div><span class="tf-bar-day tf-bar-day--peak">Sab</span></div>
+          </div>
+        </div>
+
+        <div class="tf-report-pnl">
+          <div class="tf-pnl-row">
+            <span>Penjualan Kasir</span>
+            <strong>Rp14.820.000</strong>
+          </div>
+          <div class="tf-pnl-row">
+            <span>Biaya &amp; Belanja</span>
+            <strong class="tf-pnl-out">-Rp6.410.000</strong>
+          </div>
+          <div class="tf-pnl-row tf-pnl-row--net">
+            <span>Laba Bersih</span>
+            <strong>Rp8.410.000</strong>
+          </div>
+        </div>
+
+        <div class="tf-report-stock">
+          <div class="tf-stock-item">
+            <div class="tf-stock-meta"><span>Biji Kopi</span><span>14 kg &middot; Aman</span></div>
+            <div class="tf-stock-track"><span class="tf-stock-fill" style="width:76%;"></span></div>
+          </div>
+          <div class="tf-stock-item">
+            <div class="tf-stock-meta"><span>Cup 16oz</span><span class="tf-stock-warn">48 pcs &middot; Restok</span></div>
+            <div class="tf-stock-track"><span class="tf-stock-fill tf-stock-fill--warn" style="width:24%;"></span></div>
+          </div>
+        </div>
+
+        <div class="tf-report-foot">
+          <span>Sinkron otomatis: <strong>HP &middot; iPad &middot; Laptop</strong></span>
+        </div>
+      </div>
+
+      <div class="tf-story-copy">
+        <span class="tf-kicker">Tentang Trinova</span>
+        <h2>Dirancang untuk <em>ritme UMKM</em> Indonesia.</h2>
+        <p>Trinova menyatukan kasir, stok, dan buku kas dalam tampilan ringan yang lancar dipakai di HP kasir, iPad konter, maupun laptop.</p>
+        <div class="tf-facts-row">
+          <div class="tf-fact">
+            <strong>3 Layar</strong>
+            <span>HP, iPad &amp; Laptop</span>
+          </div>
+          <div class="tf-fact">
+            <strong>1 Alur</strong>
+            <span>Kasir ke buku kas</span>
+          </div>
+          <div class="tf-fact">
+            <strong>0 Ongkir</strong>
+            <span>Aktivasi digital</span>
+          </div>
+        </div>
+        <a class="tf-btn tf-btn--ink" href="/shop/">Bandingkan Paket &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CATATAN USAHA -->
+  <section class="tf-sec" id="edukasi">
+    <div class="tf-sec-head">
+      <div>
+        <span class="tf-kicker">Catatan Usaha</span>
+        <h2 class="tf-sec-title">Panduan singkat kelola toko.</h2>
+      </div>
+    </div>
+    <div class="tf-journal-grid">
+      <article class="tf-journal-item">
+        <span class="tf-journal-tag">Kasir &amp; Stok</span>
+        <h3>Cek stok harian anti selisih</h3>
+        <p>Cocokkan nota kasir dengan sisa bahan sebelum tutup toko.</p>
+        <span class="tf-journal-meta">3 mnt</span>
+      </article>
+      <article class="tf-journal-item">
+        <span class="tf-journal-tag">Pembukuan</span>
+        <h3>Pisahkan kas pribadi &amp; usaha</h3>
+        <p>Kunci arus kas rapi agar omzet mudah dihitung.</p>
+        <span class="tf-journal-meta">4 mnt</span>
+      </article>
+      <article class="tf-journal-item">
+        <span class="tf-journal-tag">Laporan</span>
+        <h3>Baca margin &amp; barang terlaris</h3>
+        <p>Tentukan prioritas stok ulang dari rekap mingguan.</p>
+        <span class="tf-journal-meta">4 mnt</span>
+      </article>
+      <article class="tf-journal-item">
+        <span class="tf-journal-tag">Pembayaran</span>
+        <h3>Rapikan tunai, QRIS &amp; transfer</h3>
+        <p>Catat tiap kanal bayar supaya cek mutasi lebih cepat.</p>
+        <span class="tf-journal-meta">3 mnt</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER -->
+  <footer class="tf-footer-ledger">
+  <div class="tf-footer-grid">
+    <div class="tf-footer-brand">
+      <img src="/assets/images/logo-trinova-dark-transparent.png" width="300" height="92" alt="Trinova Fintech" loading="lazy" decoding="async">
+      <p>Kasir, stok, dan pembukuan digital untuk UMKM Indonesia.</p>
+    </div>
+    <div class="tf-footer-col">
+      <h4>Paket</h4>
+      <ul>
+        <li><a href="/product/trinova-starter-gratis/">Trinova Starter</a></li>
+        <li><a href="/product/trinova-business-menengah/">Trinova Business</a></li>
+        <li><a href="/product/trinova-pro-tinggi/">Trinova Pro</a></li>
+        <li><a href="/shop/">Perbandingan Paket</a></li>
+      </ul>
+    </div>
+    <div class="tf-footer-col">
+      <h4>Halaman</h4>
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#solusi">Solusi</a></li>
+        <li><a href="#cara-kerja">Cara Kerja</a></li>
+        <li><a href="/my-account/">Akun Saya</a></li>
+        <li><a href="/cart/">Keranjang</a></li>
+        <li><a href="/" data-tf-portal-link>PT Trinova Digitama</a></li>
+      </ul>
+    </div>
+    <div class="tf-footer-col tf-footer-cta">
+      <h4>Mulai</h4>
+      <p>Gratis bulan pertama untuk Starter, atau hemat 2 bulan dengan tahunan.</p>
+      <a class="tf-btn tf-btn--brass tf-btn--full" href="/shop/">Pilih Paket</a>
+    </div>
+  </div>
+  <div class="tf-footer-bottom">
+    <span>&copy; 2026 Trinova Fintech &middot; <span data-tf-host-badge>Trinova Fintech</span></span>
+    <div class="tf-footer-bottom-links">
+      <a href="#beranda">&uarr; Ke Atas</a>
+      <a href="/my-account/">Masuk</a>
+      <a href="/checkout/">Pembayaran</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+  </main>
+  <script src="/assets/js/fintech-app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "trinova-fintech-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Trinova Fintech storefront & serverless API (Vercel Blob + Cloudflare Workers failover)",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "@vercel/functions": "^4.0.9"
+  }
+}
